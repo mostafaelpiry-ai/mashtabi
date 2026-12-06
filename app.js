@@ -250,7 +250,7 @@
       html += '<a class="bcard" href="#/branch/' + b.id + '">' +
         '<div class="em">' + ico(b.id) + '</div>' +
         '<div class="bn">' + esc(b.name) + '</div>' +
-        '<div class="bm">' + (b.lessons.length ? rc + " من " + b.lessons.length + " دروس" : "قريبًا") + '</div>' +
+        '<div class="bm">' + (b.lessons.length ? rc + " من " + b.lessons.length + (b.lessons.length === 1 ? " درس واحد" : b.lessons.length === 2 ? " درسين" : " دروس") : "قريبًا") + '</div>' +
         '<div class="mini"><i style="width:' + p + '%"></i></div>' +
         '</a>';
     });
