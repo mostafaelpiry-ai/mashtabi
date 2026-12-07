@@ -1,5 +1,5 @@
 /* محاسبي — service worker: بيجيب الأحدث من الشبكة، ولو مفيش نت بيشتغل من الكاش */
-const CACHE = "mashtabi-v6";
+const CACHE = "mashtabi-v7";
 const ASSETS = [
   "./",
   "./index.html",
@@ -12,6 +12,7 @@ const ASSETS = [
   "./data-cost.js",
   "./data-econ.js",
   "./data-lead.js",
+  "./data-egy.js",
   "./data.js",
   "./manifest.webmanifest",
   "./icon.svg"
