@@ -37,6 +37,20 @@
   };
   function ico(name) { return '<span class="ico">' + (IC[name] || "") + '</span>'; }
 
+  /* ---------- مصدر السؤال (الفرع اللي بيفرّق بين رسمي ومنقول ومتوقَّع) ---------- */
+  var SRC = {
+    official: "رسمي — من نص قانون أو إعلان أو بيان جهة",
+    reported: "منقول — مصدر باسمه، مش رسمي",
+    recon: "متوقَّع — إعادة بناء من طبيعة الوظيفة"
+  };
+  function srcBadge(code) {
+    if (!code) return "";
+    var t = SRC[code] || code;
+    var col = code === "official" ? "#0f5132" : (code === "reported" ? "#8a5a00" : "#5a4a8a");
+    var bg = code === "official" ? "#e7f3ec" : (code === "reported" ? "#fdf1dc" : "#efeaf9");
+    return '<div class="qsrc" style="margin-top:10px;font-size:12.5px;line-height:1.6;color:' + col + ';background:' + bg + ';border-radius:9px;padding:6px 10px;display:inline-block">' + esc(t) + '</div>';
+  }
+
   /* ---------- صياغة العدد مع الكلمة بالعربي ---------- */
   function arCount(n, one, two, few, many, other) {
     n = Math.abs(n) || 0;
@@ -344,6 +358,7 @@
       '<span class="chip">' + esc(l.branchName) + '</span>' +
       '<div class="ltitle">' + esc(l.title) + '</div>' +
       '<div class="lmeta">' + nMinutes(l.min) + ' قراية · ' + nQuestions(l.quiz.length) + ' في الآخر</div>';
+    if (l.tag) html += '<div style="margin-top:10px;font-size:12.5px;line-height:1.7;color:#3f4b5b;background:#f1f3f6;border-radius:9px;padding:7px 11px">' + esc(l.tag) + '</div>';
     if (l.intro) html += '<div class="card"><p>' + l.intro + '</p></div>';
     html += '<div class="card" style="margin-top:14px">' + renderSections(l) + '</div>';
 
@@ -423,7 +438,8 @@
       html += '<a class="back" href="#/lesson/' + ref.lessonId + '">‹ ' + esc(l.title) + '</a>' +
         '<div class="qprog"><div class="bar"><i style="width:' + ((quiz.i + (answered ? 1 : 0)) / quiz.qs.length * 100) + '%"></i></div>' +
         '<div class="qn">' + 'سؤال ' + (quiz.i + 1) + ' من ' + nQuestions(quiz.qs.length) + '</div></div>' +
-        '<div class="q">' + q.q + '</div>';
+        '<div class="q">' + q.q + '</div>' +
+        srcBadge(q.src);
       q.o.forEach(function (o, i) {
         var cls = "";
         if (answered) {
