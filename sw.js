@@ -1,5 +1,5 @@
-/* محاسبي — service worker: يخلي التطبيق يفتح من غير نت */
-const CACHE = "mashtabi-v2";
+/* محاسبي — service worker: بيجيب الأحدث من الشبكة، ولو مفيش نت بيشتغل من الكاش */
+const CACHE = "mashtabi-v3";
 const ASSETS = [
   "./",
   "./index.html",
@@ -26,21 +26,23 @@ self.addEventListener("activate", function (e) {
   );
 });
 
+/* شبكة أولاً: أي تحديث بيوصل أول ما يفتح، والكاش للطوارئ وقت انقطاع النت */
 self.addEventListener("fetch", function (e) {
   if (e.request.method !== "GET") return;
   var url = new URL(e.request.url);
   if (url.origin !== location.origin) return;
 
   e.respondWith(
-    caches.match(e.request).then(function (cached) {
-      var network = fetch(e.request).then(function (res) {
-        if (res && res.status === 200) {
-          var copy = res.clone();
-          caches.open(CACHE).then(function (c) { c.put(e.request, copy); });
-        }
-        return res;
-      }).catch(function () { return cached; });
-      return cached || network;
+    fetch(e.request).then(function (res) {
+      if (res && res.status === 200) {
+        var copy = res.clone();
+        caches.open(CACHE).then(function (c) { c.put(e.request, copy); });
+      }
+      return res;
+    }).catch(function () {
+      return caches.match(e.request).then(function (hit) {
+        return hit || caches.match("./index.html") || caches.match("./");
+      });
     })
   );
 });
