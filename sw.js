@@ -10,6 +10,7 @@ const ASSETS = [
   "./data-corp.js",
   "./data-fin.js",
   "./data-cost.js",
+  "./data-inv.js",
   "./data-econ.js",
   "./data-lead.js",
   "./data-egy.js",
