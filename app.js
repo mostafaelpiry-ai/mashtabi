@@ -37,6 +37,21 @@
   };
   function ico(name) { return '<span class="ico">' + (IC[name] || "") + '</span>'; }
 
+  /* ---------- صياغة العدد مع الكلمة بالعربي ---------- */
+  function arCount(n, one, two, few, many, other) {
+    n = Math.abs(n) || 0;
+    if (n === 1) return one;
+    if (n === 2) return two;
+    var m = n % 100;
+    if (m >= 3 && m <= 10) return n + " " + few;
+    if (m >= 11 && m <= 99) return n + " " + many;
+    return n + " " + other;
+  }
+  function nLessons(n) { return arCount(n, "درس واحد", "درسين", "دروس", "درسًا", "درس"); }
+  function nQuestions(n) { return arCount(n, "سؤال واحد", "سؤالين", "أسئلة", "سؤالًا", "سؤال"); }
+  function nMinutes(n) { return arCount(n, "دقيقة واحدة", "دقيقتين", "دقايق", "دقيقة", "دقيقة"); }
+  function nDays(n) { return arCount(n, "يوم واحد", "يومين", "أيام", "يومًا", "يوم"); }
+
   /* ---------- data helpers ---------- */
   var ALL = [];
   BRANCHES.forEach(function (b) {
@@ -206,7 +221,7 @@
     var st = streak();
     return '<div class="top">' +
       '<div class="brand"><div class="logo">م</div><div><div class="nm">محاسبي</div><div class="sb">مذاكرة على أدّ إيدك</div></div></div>' +
-      '<div class="pill">' + ico("flame") + '<span>' + (st > 0 ? st + (st === 1 ? " يوم" : " أيام") : "ابدأ سلسلتك") + '</span></div>' +
+      '<div class="pill">' + ico("flame") + '<span>' + (st > 0 ? nDays(st) : "ابدأ سلسلتك") + '</span></div>' +
       '</div>';
   }
 
@@ -229,7 +244,7 @@
       '</div>' +
       '<div class="task ' + (ds.p ? "done" : "") + '">' +
         '<div class="tick">' + (ds.p ? "✓" : "") + '</div>' +
-        '<div class="txt"><div class="tt">ورد الحل</div><div class="ts">' + sq.length + ' أسئلة من اللي درسته</div></div>' +
+        '<div class="txt"><div class="tt">ورد الحل</div><div class="ts">' + nQuestions(sq.length) + ' من اللي درسته</div></div>' +
         (ds.p ? '<a class="go" href="#/daily">تمام</a>' : '<a class="go" href="#/daily">ابدأ</a>') +
       '</div>' +
       '<div class="bar"><i style="width:' + (doneCount / 2 * 100) + '%"></i></div>' +
@@ -250,13 +265,13 @@
       html += '<a class="bcard" href="#/branch/' + b.id + '">' +
         '<div class="em">' + ico(b.id) + '</div>' +
         '<div class="bn">' + esc(b.name) + '</div>' +
-        '<div class="bm">' + (b.lessons.length ? rc + " من " + b.lessons.length + (b.lessons.length === 1 ? " درس واحد" : b.lessons.length === 2 ? " درسين" : " دروس") : "قريبًا") + '</div>' +
+        '<div class="bm">' + (b.lessons.length ? rc + " من " + nLessons(b.lessons.length) : "قريبًا") + '</div>' +
         '<div class="mini"><i style="width:' + p + '%"></i></div>' +
         '</a>';
     });
     html += '</div>';
 
-    html += '<div class="card mt center small muted">' + readCount() + ' من ' + totalLessons() + ' درس اتقرأ · التقدم محفوظ على تليفونك</div>';
+    html += '<div class="card mt center small muted">' + readCount() + ' من ' + nLessons(totalLessons()) + ' اتقرأ · التقدم محفوظ على تليفونك</div>';
     html += '</div>';
     return html;
   }
@@ -291,7 +306,7 @@
         html += '<a class="lrow ' + (done ? "done" : "") + '" href="#/lesson/' + l.id + '">' +
           '<div class="num">' + (done ? "✓" : (i + 1)) + '</div>' +
           '<div style="flex:1"><div class="lt">' + esc(l.title) + '</div>' +
-          '<div class="lm">' + l.min + ' دقيقة' + (qz ? " · أحسن نتيجة " + qz.score + "/" + qz.total : "") + '</div></div>' +
+          '<div class="lm">' + nMinutes(l.min) + (qz ? " · أحسن نتيجة " + qz.score + "/" + qz.total : "") + '</div></div>' +
           '<div class="ch">›</div></a>';
       });
     }
@@ -328,7 +343,7 @@
     var html = '<div class="wrap"><a class="back" href="#/branch/' + l.branch + '">‹ رجوع</a>' +
       '<span class="chip">' + esc(l.branchName) + '</span>' +
       '<div class="ltitle">' + esc(l.title) + '</div>' +
-      '<div class="lmeta">' + l.min + ' دقيقة قراية · ' + l.quiz.length + ' أسئلة في الآخر</div>';
+      '<div class="lmeta">' + nMinutes(l.min) + ' قراية · ' + nQuestions(l.quiz.length) + ' في الآخر</div>';
     if (l.intro) html += '<div class="card"><p>' + l.intro + '</p></div>';
     html += '<div class="card" style="margin-top:14px">' + renderSections(l) + '</div>';
 
@@ -365,7 +380,7 @@
     var done = !!store.d.read[l.id];
     html += '<div class="btns cta">';
     if (l.quiz.length) {
-      html += '<button class="btn" data-act="start-quiz" data-id="' + l.id + '">ابدأ الاختبار (' + l.quiz.length + ' أسئلة)</button>';
+      html += '<button class="btn" data-act="start-quiz" data-id="' + l.id + '">ابدأ الاختبار (' + nQuestions(l.quiz.length) + ')</button>';
     }
     if (!done) html += '<button class="btn ghost" data-act="mark-read" data-id="' + l.id + '">علّم الدرس كمقروء</button>';
     html += '</div></div>';
@@ -386,12 +401,12 @@
       '<a class="go" href="#/lesson/' + sl.id + '">' + (ds.s ? "راجع" : "افتح الدرس") + '</a></div>' +
       '<div class="task ' + (ds.p ? "done" : "") + '">' +
       '<div class="tick">' + (ds.p ? "✓" : "2") + '</div>' +
-      '<div class="txt"><div class="tt">ورد الحل</div><div class="ts">' + qs.length + ' أسئلة مختارة من دروسك</div></div>' +
+      '<div class="txt"><div class="tt">ورد الحل</div><div class="ts">' + nQuestions(qs.length) + ' مختارة من دروسك</div></div>' +
       (ds.p ? '<span class="go muted">خلص</span>' : '<button class="btn" style="width:auto;padding:10px 16px;font-size:14.5px" data-act="start-daily">ابدأ الحل</button>') +
       '</div></div>';
 
     html += '<div class="card mt"><div class="small muted">السلسلة الحالية</div>' +
-      '<div style="font-size:26px;font-weight:900;color:var(--accent)">' + streak() + ' يوم</div>' +
+      '<div style="font-size:26px;font-weight:900;color:var(--accent)">' + nDays(streak()) + '</div>' +
       '<div class="small muted">اليوم يتحسب لما تخلص المذاكرة والحل مع بعض.</div></div>';
     html += '</div>';
     return html;
@@ -407,7 +422,7 @@
       var answered = quiz.answers[quiz.i] !== undefined;
       html += '<a class="back" href="#/lesson/' + ref.lessonId + '">‹ ' + esc(l.title) + '</a>' +
         '<div class="qprog"><div class="bar"><i style="width:' + ((quiz.i + (answered ? 1 : 0)) / quiz.qs.length * 100) + '%"></i></div>' +
-        '<div class="qn">' + 'سؤال ' + (quiz.i + 1) + ' من ' + quiz.qs.length + '</div></div>' +
+        '<div class="qn">' + 'سؤال ' + (quiz.i + 1) + ' من ' + nQuestions(quiz.qs.length) + '</div></div>' +
         '<div class="q">' + q.q + '</div>';
       q.o.forEach(function (o, i) {
         var cls = "";
