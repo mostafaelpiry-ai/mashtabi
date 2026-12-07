@@ -40,16 +40,17 @@
 
   /* ---------- مصدر السؤال (الفرع اللي بيفرّق بين رسمي ومنقول ومتوقَّع) ---------- */
   var SRC = {
-    official: "رسمي — من نص قانون أو إعلان أو بيان جهة",
-    reported: "منقول — مصدر باسمه، مش رسمي",
-    recon: "متوقَّع — إعادة بناء من طبيعة الوظيفة"
+    official: { t: "رسمي — من نص قانون أو إعلان أو بيان جهة", c: "#0f5132", b: "#e7f3ec" },
+    standard: { t: "معيار — من المعيار المحاسبي المصري أو الدولي", c: "#0b4a6f", b: "#e6f0f7" },
+    practice: { t: "ممارسة عمله — وصف صاحب التطبيق لشغله، مش معيار ولا إعلان", c: "#0d5b5b", b: "#e4f2f2" },
+    reported: { t: "منقول — مصدر باسمه، مش رسمي", c: "#8a5a00", b: "#fdf1dc" },
+    recon: { t: "متوقَّع — إعادة بناء من طبيعة الوظيفة", c: "#5a4a8a", b: "#efeaf9" }
   };
   function srcBadge(code) {
     if (!code) return "";
-    var t = SRC[code] || code;
-    var col = code === "official" ? "#0f5132" : (code === "reported" ? "#8a5a00" : "#5a4a8a");
-    var bg = code === "official" ? "#e7f3ec" : (code === "reported" ? "#fdf1dc" : "#efeaf9");
-    return '<div class="qsrc" style="margin-top:10px;font-size:12.5px;line-height:1.6;color:' + col + ';background:' + bg + ';border-radius:9px;padding:6px 10px;display:inline-block">' + esc(t) + '</div>';
+    var s = SRC[code];
+    if (!s) return "";
+    return '<div class="qsrc" style="margin-top:10px;font-size:12.5px;line-height:1.6;color:' + s.c + ';background:' + s.b + ';border-radius:9px;padding:6px 10px;display:inline-block">' + esc(s.t) + '</div>';
   }
 
   /* ---------- صياغة العدد مع الكلمة بالعربي ---------- */
