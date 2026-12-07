@@ -1,10 +1,11 @@
 /* محاسبي — service worker: بيجيب الأحدث من الشبكة، ولو مفيش نت بيشتغل من الكاش */
-const CACHE = "mashtabi-v7";
+const CACHE = "mashtabi-v8";
 const ASSETS = [
   "./",
   "./index.html",
   "./styles.css",
   "./app.js",
+  "./data-khab.js",
   "./data-gov.js",
   "./data-tax.js",
   "./data-corp.js",
