@@ -104,6 +104,13 @@ tr:last-child td{border-bottom:0}
 .src h3{font-size:13.5px;color:var(--muted);margin-bottom:8px}
 .src a{display:block;font-size:13px;color:var(--accent);word-break:break-word;margin-bottom:6px;text-decoration:underline}
 
+/* diagrams + cma section groups */
+.fig{margin:14px 0;padding:10px 10px 8px;background:var(--soft);border:1px solid var(--line);border-radius:16px}
+.fig svg{width:100%;height:auto;display:block;overflow:visible}
+.fig figcaption{font-size:12.8px;color:var(--muted);line-height:1.7;margin-top:8px;text-align:center}
+.secgroup{font-size:13px;font-weight:800;color:var(--accent);background:var(--soft);border-radius:12px;padding:8px 12px;margin:14px 0 6px;line-height:1.6}
+.card > .secgroup:first-child{margin-top:0}
+
 /* buttons */
 .btn{display:block;width:100%;border:0;border-radius:16px;padding:15px;font-size:16.5px;font-weight:800;
   font-family:inherit;background:var(--accent);color:var(--accent-ink);cursor:pointer;text-align:center}
@@ -176,3 +183,4 @@ tr:last-child td{border-bottom:0}
 .lrow .num .ico svg{width:18px;height:18px}
 #tabbar .ic{display:block;line-height:0}
 #tabbar .ic svg{width:22px;height:22px;display:block}
+
