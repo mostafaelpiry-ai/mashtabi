@@ -34,6 +34,8 @@
     econ: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.5 10.9c.5.4.8 1 .8 1.6V18h5.4v-2.5c0-.6.3-1.2.8-1.6A6 6 0 0 0 12 3Z"/></svg>',
     khab: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18"/><path d="M8 21h8"/><path d="M5 7h14"/><path d="M5 7l-2.5 5a3 3 0 0 0 5 0L5 7Z"/><path d="M19 7l-2.5 5a3 3 0 0 0 5 0L19 7Z"/></svg>',
     lead: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5.5-5.5 2 2-5.5 5.5-2Z"/></svg>',
+    cma1: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4.6"/><circle cx="12" cy="12" r="1.2"/></svg>',
+    cma2: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m15.4 8.6-2 4.8-4.8 2 2-4.8 4.8-2Z"/><path d="M12 2.6v1.6M12 19.8v1.6M2.6 12h1.6M19.8 12h1.6"/></svg>',
     flame: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3s5 4.5 5 9a5 5 0 0 1-10 0c0-2 1-3.5 1-3.5S9 11 10.5 11C12 11 12 8 12 3Z"/></svg>'
   };
   function ico(name) { return '<span class="ico">' + (IC[name] || "") + '</span>'; }
@@ -316,11 +318,17 @@
     if (!b.lessons.length) {
       html += '<p class="muted">الفرع ده لسه فاضي. هيتفتح لما المحتوى يكون متأكد منه ومصادره متسجلة، مش هتلاقي فيه كلام محشي.</p>';
     } else {
+      var lastSec = null, num = 0;
       b.lessons.forEach(function (l, i) {
         var done = !!store.d.read[l.id];
         var qz = store.d.quiz[l.id];
+        if (l.sec && l.sec !== lastSec) {
+          lastSec = l.sec;
+          html += '<div class="secgroup">' + esc(l.sec) + '</div>';
+        }
+        num++;
         html += '<a class="lrow ' + (done ? "done" : "") + '" href="#/lesson/' + l.id + '">' +
-          '<div class="num">' + (done ? "✓" : (i + 1)) + '</div>' +
+          '<div class="num">' + (done ? "✓" : num) + '</div>' +
           '<div style="flex:1"><div class="lt">' + esc(l.title) + '</div>' +
           '<div class="lm">' + nMinutes(l.min) + (qz ? " · أحسن نتيجة " + qz.score + "/" + qz.total : "") + '</div></div>' +
           '<div class="ch">›</div></a>';
@@ -328,6 +336,13 @@
     }
     html += '</div></div>';
     return html;
+  }
+
+  function figBlock(f) {
+    if (!f) return "";
+    var h = '<figure class="fig">' + (f.svg || "");
+    if (f.cap) h += '<figcaption>' + f.cap + '</figcaption>';
+    return h + '</figure>';
   }
 
   function renderSections(l) {
@@ -347,6 +362,7 @@
         });
         h += '</tbody></table></div>';
       }
+      if (s.fig) h += figBlock(s.fig);
       if (s.note) h += '<div class="note">' + s.note + '</div>';
       h += '</div>';
     });
@@ -374,6 +390,7 @@
           ex.steps.forEach(function (s) { html += '<li>' + s + '</li>'; });
           html += '</ol>';
         }
+        if (ex.fig) html += figBlock(ex.fig);
         if (ex.res) html += '<div class="res">' + ex.res + '</div>';
         html += '</div>';
       });
@@ -577,3 +594,4 @@
     });
   }
 })();
+
