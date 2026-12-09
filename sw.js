@@ -1,10 +1,12 @@
 /* محاسبي — service worker: بيجيب الأحدث من الشبكة، ولو مفيش نت بيشتغل من الكاش */
-const CACHE = "mashtabi-v10";
+const CACHE = "mashtabi-v11";
 const ASSETS = [
   "./",
   "./index.html",
   "./styles.css",
   "./app.js",
+  "./data-cma1.js",
+  "./data-cma2.js",
   "./data-khab.js",
   "./data-gov.js",
   "./data-tax.js",
@@ -56,3 +58,4 @@ self.addEventListener("fetch", function (e) {
     })
   );
 });
+
